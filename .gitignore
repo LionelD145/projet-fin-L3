@@ -1,0 +1,37 @@
+# Dépendances
+node_modules/
+
+# Secrets : ne JAMAIS versionner
+.env
+*.env.local
+
+# Images téléversées (données privées des producteurs)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Build et journaux
+frontend/dist/
+*.log
+npm-debug.log*
+
+# Fichiers système / éditeur
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Sauvegardes de base de données
+*.sql.bak
+backups/
+
+# Dossier d'images des tests automatisés
+backend/uploads_test/
+
+# ML
+ml/venv/
+ml/raw/
+ml/data/
+ml/data_fake/
+ml/fake_dataset/
+ml/models/
+ml/__pycache__/

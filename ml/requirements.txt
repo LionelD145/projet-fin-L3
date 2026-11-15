@@ -1,0 +1,6 @@
+# Dépendances SANS PyTorch (PyTorch s'installe à part, voir README.md : la version dépend de ta carte).
+pillow>=10
+numpy>=1.26
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9
