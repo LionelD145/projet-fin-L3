@@ -99,7 +99,7 @@ export default function AdminFiches() {
   return (
     <>
       <PageHeader
-        eyebrow="Espace administrateur"
+        eyebrow="Référentiel des conseils"
         title="Fiches de recommandation"
         description="Seules les fiches validées sont proposées aux producteurs. Une fiche doit citer une source et une date de validation pour être publiée."
         actions={

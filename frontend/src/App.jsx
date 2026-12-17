@@ -54,13 +54,13 @@ export default function App() {
 
           <Route element={<ProtectedRoute role="ADMIN" />}>
             <Route path="/admin" element={<AdminAgents />} />
-            <Route path="/admin/fiches" element={<AdminFiches />} />
           </Route>
 
           <Route element={<ProtectedRoute role="AGENT" />}>
             <Route path="/agent" element={<AgentDashboard />} />
             <Route path="/agent/diagnostics" element={<AgentDiagnostics />} />
             <Route path="/agent/diagnostics/:id" element={<AgentDiagnosticDetail />} />
+            <Route path="/agent/fiches" element={<AdminFiches />} />
           </Route>
 
           <Route path="*" element={<NotFound />} />

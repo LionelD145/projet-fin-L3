@@ -24,6 +24,15 @@ import SimulationBanner from '../components/SimulationBanner.jsx';
 
 const ALLOWED = ['image/jpeg', 'image/png', 'image/webp'];
 
+// Signes observables retenus avec les agronomes (colonne diagnostic.symptomes).
+const SIGNES = [
+  { code: 'feuilles_jaunes', label: 'Feuilles jaunissantes' },
+  { code: 'fruits_taches', label: 'Fruits tachés ou pourris' },
+  { code: 'branches_seches', label: 'Branches qui sèchent' },
+  { code: 'deformation', label: 'Déformation des fruits' },
+  { code: 'aucun', label: 'Aucun signe visible' },
+];
+
 const CONSEILS = [
   { icon: Sun, titre: 'Lumière du jour', texte: 'Évitez le contre-jour et l’ombre : la photo doit être bien éclairée.' },
   { icon: Focus, titre: 'Net et de près', texte: 'Cadrez une feuille, un rameau ou une cabosse, sans flou.' },
@@ -53,7 +62,14 @@ export default function NewDiagnostic() {
   const [previewUrl, setPreviewUrl] = useState('');
   const [fileError, setFileError] = useState('');
   const [apiError, setApiError] = useState(null);
-  const [progress, setProgress] = useState(null); // null = pas d'envoi ; 0..1 = envoi en cours
+  const [organe, setOrgane] = useState('FEUILLE_JEUNE');
+  const [signes, setSignes] = useState([]);
+  const [localite, setLocalite] = useState('');
+  const [progress, setProgress] = useState(null);
+
+  function basculer(code) {
+    setSignes((prev) => (prev.includes(code) ? prev.filter((c) => c !== code) : [...prev, code]));
+  } // null = pas d'envoi ; 0..1 = envoi en cours
   const [dragging, setDragging] = useState(false);
   const cameraRef = useRef(null);
   const galleryRef = useRef(null);
@@ -118,7 +134,11 @@ export default function NewDiagnostic() {
     setApiError(null);
     setProgress(0);
     try {
-      const r = await api.createDiagnostic(file, setProgress);
+      const r = await api.createDiagnostic(file, setProgress, {
+      organe,
+      localite,
+      symptomes: signes.join(','),
+    });
       toast.success('Photo envoyée. Analyse en cours.');
       navigate(`/diagnostics/${r.data.diagnostic.id}/resultat`);
     } catch (err) {
@@ -155,6 +175,58 @@ export default function NewDiagnostic() {
         <>
           <input ref={cameraRef} type="file" accept="image/jpeg,image/png,image/webp" capture="environment" hidden onChange={onPick} />
           <input ref={galleryRef} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={onPick} />
+
+          <div className="form-grid">
+            <div className="field">
+              <label htmlFor="diag-organe">Partie photographiée</label>
+              <select
+                id="diag-organe"
+                className="input"
+                value={organe}
+                onChange={(e) => setOrgane(e.target.value)}
+                disabled={busy}
+              >
+                <option value="FEUILLE_JEUNE">Jeune feuille</option>
+                <option value="FEUILLE_AGEE">Feuille âgée</option>
+                <option value="RAMEAU">Rameau ou tige</option>
+                <option value="CABOSSE">Cabosse</option>
+                <option value="ARBRE">Arbre entier</option>
+              </select>
+              <p className="hint">Les signes du swollen shoot ne se lisent pas sur les mêmes organes.</p>
+            </div>
+            <div className="field">
+              <label htmlFor="diag-localite">Localité</label>
+              <input
+                id="diag-localite"
+                className="input"
+                type="text"
+                value={localite}
+                onChange={(e) => setLocalite(e.target.value)}
+                placeholder="Village ou campement"
+                maxLength={80}
+                disabled={busy}
+              />
+              <p className="hint">Sert à situer les signalements sur la carte de la coopérative.</p>
+            </div>
+          </div>
+
+          <fieldset className="field">
+            <legend>Signes observés (facultatif)</legend>
+            <div className="choice-row">
+              {SIGNES.map((s) => (
+                <label key={s.code} className="choice-field">
+                  <input
+                    type="checkbox"
+                    checked={signes.includes(s.code)}
+                    onChange={() => basculer(s.code)}
+                    disabled={busy}
+                  />
+                  {s.label}
+                </label>
+              ))}
+            </div>
+            <p className="hint">Ce que vous voyez sur la photo aide l’agent à interpréter le résultat.</p>
+          </fieldset>
 
           {!file ? (
             <>

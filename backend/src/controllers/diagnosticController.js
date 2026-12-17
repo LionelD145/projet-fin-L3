@@ -23,7 +23,7 @@ import { logger } from '../utils/logger.js';
 
 const BASE_SELECT = `
   SELECT d.id_diagnostic, d.date_heure, d.etat_traitement, d.resultat, d.score_confiance,
-         d.version_modele, d.chemin_image, m.nom AS maladie_nom
+         d.version_modele, d.chemin_image, d.organe, d.symptomes, d.localite, d.latitude, d.longitude, m.nom AS maladie_nom
     FROM diagnostic d
     LEFT JOIN maladie m ON m.id_maladie = d.id_maladie`;
 
@@ -61,11 +61,26 @@ export async function createDiagnostic(req, res) {
 
   // 3. Enregistrement du fichier puis de la ligne en base ("pending").
   const filename = await storeImage(image);
+
+  // 3 bis. Qualification de la demande : organe photographié, symptômes observés, localité.
+  const ORGANES = ['FEUILLE_JEUNE', 'FEUILLE_AGEE', 'RAMEAU', 'CABOSSE', 'ARBRE'];
+  const corps = req.body ?? {};
+  const organe = ORGANES.includes(corps.organe) ? corps.organe : null;
+  const symptomes = typeof corps.symptomes === 'string' ? corps.symptomes.slice(0, 200) : null;
+  const localite = typeof corps.localite === 'string' ? corps.localite.trim().slice(0, 80) || null : null;
+  const nombre = (v, min, max) => {
+    const n = Number(v);
+    return Number.isFinite(n) && n >= min && n <= max ? n : null;
+  };
+  const latitude = nombre(corps.latitude, -90, 90);
+  const longitude = nombre(corps.longitude, -180, 180);
   let idDiagnostic;
   try {
     const [result] = await pool.query(
-      "INSERT INTO diagnostic (id_utilisateur, chemin_image, etat_traitement) VALUES (?, ?, 'pending')",
-      [req.user.id_utilisateur, filename]
+      `INSERT INTO diagnostic
+         (id_utilisateur, chemin_image, organe, symptomes, localite, latitude, longitude, etat_traitement)
+       VALUES (?, ?, ?, ?, ?, ?, ?, 'pending')`,
+      [req.user.id_utilisateur, filename, organe, symptomes, localite, latitude, longitude]
     );
     idDiagnostic = result.insertId;
   } catch (err) {

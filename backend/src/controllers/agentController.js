@@ -13,7 +13,8 @@ export const FLAGGED_CONDITION =
 
 const AGENT_SELECT = `
   SELECT d.id_diagnostic, d.date_heure, d.etat_traitement, d.resultat, d.score_confiance,
-         d.version_modele, d.chemin_image, m.nom AS maladie_nom,
+         d.version_modele, d.chemin_image, d.organe, d.symptomes, d.localite, d.latitude, d.longitude,
+  m.nom AS maladie_nom,
          u.nom AS producteur_nom, u.telephone AS producteur_telephone
     FROM diagnostic d
     JOIN utilisateur u ON u.id_utilisateur = d.id_utilisateur

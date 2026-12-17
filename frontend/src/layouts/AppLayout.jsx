@@ -29,12 +29,11 @@ const NAV = {
   AGENT: [
     { to: '/agent', label: 'Tableau de bord', short: 'Accueil', icon: LayoutDashboard, end: true },
     { to: '/agent/diagnostics', label: 'Diagnostics à suivre', short: 'À suivre', icon: ScanSearch },
-    { to: '/fiches', label: 'Fiches agronomiques', short: 'Fiches', icon: BookOpenCheck },
+    { to: '/agent/fiches', label: 'Rédaction des conseils', short: 'Conseils', icon: BookOpenCheck },
     { to: '/profil', label: 'Mon profil', short: 'Profil', icon: UserRound },
   ],
   ADMIN: [
     { to: '/admin', label: 'Comptes agents', short: 'Agents', icon: UserCheck, end: true },
-    { to: '/admin/fiches', label: 'Recommandations', short: 'Conseils', icon: ClipboardList },
     { to: '/profil', label: 'Mon profil', short: 'Profil', icon: UserRound },
   ],
 };
@@ -127,7 +126,7 @@ export default function AppLayout() {
             <Outlet />
           </ErrorBoundary>
           <footer className="site-foot">
-            <span>COOPAGRI-AZA · Projet académique, cas d’étude</span>
+            <span>COOPAGRI-AZA · Coopérative Agricole d’Azaguié</span>
             <span>Les résultats sont des indications, jamais un diagnostic définitif.</span>
           </footer>
         </main>

@@ -70,7 +70,7 @@ const qs = (params = {}) => {
 };
 
 // Envoi d'image avec progression réelle (fetch ne sait pas la mesurer, XMLHttpRequest oui).
-function uploadImage(file, onProgress) {
+function uploadImage(file, onProgress, extra = {}) {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open('POST', `${BASE}/diagnostics`);
@@ -96,6 +96,9 @@ function uploadImage(file, onProgress) {
     };
     const form = new FormData();
     form.append('image', file);
+    Object.entries(extra).forEach(([cle, valeur]) => {
+      if (valeur !== null && valeur !== undefined && valeur !== '') form.append(cle, valeur);
+    });
     xhr.send(form);
   });
 }

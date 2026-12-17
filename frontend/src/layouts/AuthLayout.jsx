@@ -34,14 +34,14 @@ export default function AuthLayout() {
           </ul>
         </div>
         <p className="aside-detail">
-          Projet académique (mémoire universitaire). COOPAGRI-AZA est un cas d’étude fictif, sans lien avec une coopérative réelle.
+          COOPAGRI-AZA, coopérative agricole d’Azaguié. Plateforme d’aide au repérage des maladies du cacaoyer.
         </p>
       </aside>
       <main className="auth-main" id="contenu">
         <div className="auth-card">
           <Outlet />
           <p className="academic-note">
-            Projet académique : COOPAGRI-AZA est un cas d’étude fictif. Les résultats sont des indications automatiques, jamais un diagnostic agronomique définitif.
+            Les résultats sont des indications automatiques, jamais un diagnostic agronomique définitif.
           </p>
         </div>
       </main>

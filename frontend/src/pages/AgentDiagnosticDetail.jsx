@@ -11,6 +11,15 @@ import SimulationBanner from '../components/SimulationBanner.jsx';
 import FicheCard from '../components/FicheCard.jsx';
 import { ETAT_LABELS, RESULTAT_LABELS, formatDateTime } from '../utils/format.js';
 
+// Libellés de la partie photographiée (colonne diagnostic.organe).
+const ORGANE_LABELS = {
+  FEUILLE_JEUNE: 'Jeune feuille',
+  FEUILLE_AGEE: 'Feuille âgée',
+  RAMEAU: 'Rameau ou tige',
+  CABOSSE: 'Cabosse',
+  ARBRE: 'Arbre entier',
+};
+
 // Détail d'un diagnostic "à suivre", en lecture seule, avec les coordonnées du producteur pour le suivi.
 export default function AgentDiagnosticDetail() {
   const { id } = useParams();
@@ -83,6 +92,26 @@ export default function AgentDiagnosticDetail() {
                 <dt>Version du modèle</dt>
                 <dd>{diag.version_modele || 'non communiquée'}</dd>
               </div>
+              <div>
+                <dt>Partie photographiée</dt>
+                <dd>{diag.organe ? ORGANE_LABELS[diag.organe] || diag.organe : 'non précisée'}</dd>
+              </div>
+              <div>
+                <dt>Localité</dt>
+                <dd>{diag.localite || 'non précisée'}</dd>
+              </div>
+              <div>
+                <dt>Symptômes déclarés</dt>
+                <dd>{diag.symptomes || 'non précisés'}</dd>
+              </div>
+              {typeof diag.latitude === 'number' && typeof diag.longitude === 'number' && (
+                <div>
+                  <dt>Position</dt>
+                  <dd>
+                    {diag.latitude.toFixed(4)}, {diag.longitude.toFixed(4)}
+                  </dd>
+                </div>
+              )}
             </dl>
           </section>
 

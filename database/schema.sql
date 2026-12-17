@@ -114,6 +114,12 @@ CREATE TABLE IF NOT EXISTS diagnostic (
   id_maladie       INT UNSIGNED NULL,
   date_heure       DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   chemin_image     VARCHAR(255) NOT NULL,
+  -- Qualification de la demande (ajoutée pour le repérage géolocalisé) :
+  organe           ENUM('FEUILLE_JEUNE', 'FEUILLE_AGEE', 'RAMEAU', 'CABOSSE', 'ARBRE') NULL,
+  symptomes        VARCHAR(200) NULL,   -- codes d'indicateurs séparés par des virgules
+  localite         VARCHAR(80)  NULL,   -- village ou campement déclaré
+  latitude         DECIMAL(9,5) NULL,
+  longitude        DECIMAL(9,5) NULL,
   etat_traitement  ENUM('pending', 'processing', 'completed', 'error') NOT NULL DEFAULT 'pending',
   resultat         ENUM('sain_selon_modele', 'suspicion_swollen_shoot', 'indetermine') NULL,
   score_confiance  DECIMAL(5,4) NULL,

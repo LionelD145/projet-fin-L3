@@ -24,6 +24,11 @@ export function toDiagnosticDto(row, { imageBase = '/api/diagnostics' } = {}) {
     version_modele: row.version_modele ?? null,
     est_simulation: row.version_modele === DEMO_MODEL_VERSION,
     maladie: row.maladie_nom ?? null,
+    organe: row.organe ?? null,
+    symptomes: row.symptomes ?? null,
+    localite: row.localite ?? null,
+    latitude: row.latitude === null || row.latitude === undefined ? null : Number(row.latitude),
+    longitude: row.longitude === null || row.longitude === undefined ? null : Number(row.longitude),
     image_url: `${imageBase}/${row.id_diagnostic}/image`,
   };
 }

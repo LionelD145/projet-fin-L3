@@ -49,7 +49,7 @@ export async function producerDashboard(req, res) {
   );
   const [recent] = await pool.query(
     `SELECT d.id_diagnostic, d.date_heure, d.etat_traitement, d.resultat, d.score_confiance,
-            d.version_modele, m.nom AS maladie_nom
+            d.version_modele, d.organe, d.localite, m.nom AS maladie_nom
        FROM diagnostic d LEFT JOIN maladie m ON m.id_maladie = d.id_maladie
       WHERE d.id_utilisateur = ? ORDER BY d.date_heure DESC, d.id_diagnostic DESC LIMIT 5`,
     [userId]
@@ -88,7 +88,7 @@ export async function agentDashboard(req, res) {
   );
   const [recent] = await pool.query(
     `SELECT d.id_diagnostic, d.date_heure, d.etat_traitement, d.resultat, d.score_confiance,
-            d.version_modele, m.nom AS maladie_nom, u.nom AS producteur_nom
+            d.version_modele, d.organe, d.localite, m.nom AS maladie_nom, u.nom AS producteur_nom
        FROM diagnostic d
        JOIN utilisateur u ON u.id_utilisateur = d.id_utilisateur
        LEFT JOIN maladie m ON m.id_maladie = d.id_maladie

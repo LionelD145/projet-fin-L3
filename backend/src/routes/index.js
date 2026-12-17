@@ -19,6 +19,8 @@ export function buildRouter(limiters) {
   const producer = [authenticate, requireRole('PRODUCTEUR')];
   const agentOnly = [authenticate, requireRole('AGENT')];
   const adminOnly = [authenticate, requireRole('ADMIN')];
+  // Référentiel des conseils : rédigé par les agents, supervisé par les administrateurs.
+  const ficheManagers = [authenticate, requireRole('AGENT', 'ADMIN')];
 
   // --- Authentification -------------------------------------------------
   router.post('/auth/register', limiters.authIp, h(auth.register)); // public
@@ -61,13 +63,13 @@ export function buildRouter(limiters) {
 
   // Fiches de recommandation : lecture, création, modification et décisions de validation.
   // (Les routes fixes /summary et /maladies sont déclarées avant /:id.)
-  router.get('/admin/fiches/summary', ...adminOnly, h(adminFiche.summary));
-  router.get('/admin/fiches', ...adminOnly, h(adminFiche.listFiches));
-  router.post('/admin/fiches', ...adminOnly, h(adminFiche.createFiche));
-  router.get('/admin/fiches/:id', ...adminOnly, h(adminFiche.getFiche));
-  router.patch('/admin/fiches/:id', ...adminOnly, h(adminFiche.updateFiche));
-  router.post('/admin/fiches/:id/decision', ...adminOnly, h(adminFiche.decideFiche));
-  router.get('/admin/maladies', ...adminOnly, h(adminFiche.listMaladies));
+  router.get('/admin/fiches/summary', ...ficheManagers, h(adminFiche.summary));
+  router.get('/admin/fiches', ...ficheManagers, h(adminFiche.listFiches));
+  router.post('/admin/fiches', ...ficheManagers, h(adminFiche.createFiche));
+  router.get('/admin/fiches/:id', ...ficheManagers, h(adminFiche.getFiche));
+  router.patch('/admin/fiches/:id', ...ficheManagers, h(adminFiche.updateFiche));
+  router.post('/admin/fiches/:id/decision', ...ficheManagers, h(adminFiche.decideFiche));
+  router.get('/admin/maladies', ...ficheManagers, h(adminFiche.listMaladies));
 
   return router;
 }
